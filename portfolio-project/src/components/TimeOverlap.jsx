@@ -129,7 +129,7 @@ export default function TimeOverlap() {
         </div>
       </div>
       <p className="small">
-        Shown in your local time, for two nine-hour days. Yours runs 09:00 to 18:00, mine {clock(mineInTheirs)} to{" "}
+        In your local time, you work 09:00 to 18:00 and I work {clock(mineInTheirs)} to{" "}
         {clock(mineInTheirs + DAY_LENGTH)}.
       </p>
     </div>

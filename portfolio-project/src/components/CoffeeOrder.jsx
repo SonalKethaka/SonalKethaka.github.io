@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-// A small model of the ordering rules, with made-up prices. Not client code.
+// Demo of the ordering rules with made-up prices. Not client code.
 const DRINKS = [
   { id: "flat-white", name: "Flat white", price: 950 },
   { id: "iced-latte", name: "Iced latte", price: 1100 },
@@ -59,7 +59,7 @@ export default function CoffeeOrder() {
       return;
     }
     if (cardFull) {
-      setNote("Ordered. The full card is still waiting to be used.");
+      setNote("Ordered. You still have a free drink.");
       return;
     }
     const next = stamps + 1;
@@ -68,10 +68,10 @@ export default function CoffeeOrder() {
       setNote(`Ordered. ${STAMPS_NEEDED - next} more for a free drink.`);
     } else if (fixed) {
       setStamps(next);
-      setNote("Card full. The free drink is kept until you use it.");
+      setNote("Card full. You have a free drink.");
     } else {
       setStamps(0);
-      setNote("The card filled up and reset. The free drink is gone.");
+      setNote("The card reset and the free drink was lost.");
     }
   };
 
@@ -103,7 +103,7 @@ export default function CoffeeOrder() {
         <label className="switch">
           <input type="checkbox" role="switch" checked={fixed} onChange={switchRules} />
           <span className="track" aria-hidden="true" />
-          <span>{fixed ? "With my fixes" : "Before my fixes"}</span>
+          <span>{fixed ? "Bug fixes on" : "Bug fixes off"}</span>
         </label>
       </div>
 
@@ -120,7 +120,7 @@ export default function CoffeeOrder() {
           <span>Total</span>
           <strong>{money(total)}</strong>
         </p>
-        {total < 0 && <p className="warning">The shop now owes the customer money.</p>}
+        {total < 0 && <p className="warning">The total went below zero.</p>}
 
         <div className="stamps" role="img" aria-label={`${stamps} of ${STAMPS_NEEDED} stamps`}>
           {Array.from({ length: STAMPS_NEEDED }, (_, i) => (
@@ -134,7 +134,7 @@ export default function CoffeeOrder() {
           </label>
         )}
         <button type="button" className="button" onClick={placeOrder}>Place order</button>
-        <p className="note" role="status">{note || "Each order adds a stamp. Prices are made up."}</p>
+        <p className="note" role="status">{note || "Each order adds a stamp."}</p>
       </div>
     </div>
   );

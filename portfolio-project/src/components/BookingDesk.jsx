@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-// A small model of the booking rules with made-up sessions. Not client code.
+// Demo of the booking rules with made-up sessions. Not client code.
 const NOW = 14.5;
 const HOUR = 1;
 const CANCEL_LIMIT = 2;
@@ -35,7 +35,7 @@ export default function BookingDesk() {
   const [pack, setPack] = useState("Group");
   const [booked, setBooked] = useState([]);
   const [wished, setWished] = useState([]);
-  const [answer, setAnswer] = useState({ text: "It is 14:30. Book two sessions, then try to break a rule.", session: null });
+  const [answer, setAnswer] = useState({ text: "The time is 14:30. Try booking two sessions that overlap.", session: null });
 
   const mine = SESSIONS.filter((session) => booked.includes(session.id));
   const left = SESSIONS_LEFT - mine.length;
@@ -65,7 +65,7 @@ export default function BookingDesk() {
       say(reason, session.id, true);
     } else if (session.booked === session.places) {
       setWished([...wished, session.id]);
-      say("The coach is full. You are on the wishlist and will hear when a place opens.", session.id);
+      say("This session is full. Added to your wishlist.", session.id);
     } else {
       setBooked([...booked, session.id]);
       say(`Booked for ${clock(session.start)}.`, session.id);

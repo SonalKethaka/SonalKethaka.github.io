@@ -13,68 +13,59 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/sonal-pathinayaka/",
   cv: "/Sonal-Pathinayaka-CV.pdf",
   intro:
-    "Software engineer in Sri Lanka. I build ordering, booking and loyalty backends in .NET, and web apps in React and Next.js.",
+    "I'm a software engineer from Sri Lanka. I mostly work on .NET backends, and I also build web apps with React and Next.js.",
 };
 
-export const facts = [
-  { term: "Available", detail: "Remote. Part-time now, full-time from mid 2027." },
-  { term: "Working as", detail: "Co-founder at Introvera and software engineering intern at IFS." },
-  { term: "Studying", detail: "Final-year BSc Computer Science, University of Westminster at IIT. Average above 70%, first class level." },
-  { term: "Time zone", detail: "Sri Lanka, UTC+5:30. Morning overlap with Asia and Australia, afternoon with Europe." },
+export const about = [
+  "I'm in the final year of a Computer Science degree at IIT, Sri Lanka (affiliated with the University of Westminster), with an average above 70%. I'm also an intern at IFS, and I co-founded Introvera, a software company of five people.",
+  "I'm looking for remote work, part-time now and full-time from mid 2027.",
+];
+
+export const projectIndex = [
+  { href: "#coffee", title: "Coffee chain ordering and POS", tech: ".NET 8, PostgreSQL" },
+  { href: "#booking", title: "Swimming and sports booking", tech: ".NET 8, PostgreSQL" },
+  { href: "#final-year", title: "Sinhala offensive-language detection", tech: "Python" },
+  { href: "#tickets", title: "Event ticketing system", tech: "Java, Angular" },
+  { href: "#schoolify", title: "Schoolify", tech: "Next.js" },
 ];
 
 export const coffee = {
-  title: "Ordering and point of sale for a coffee chain",
-  text: "One backend for the tills, the online shop and head office. I have worked on it since March 2026, from the first product and offer tables to loyalty and reports.",
+  id: "coffee",
+  title: "Coffee chain ordering and point of sale",
+  text: "The backend behind the tills, the online shop and the head office tools. I've been working on it since March 2026.",
   stack: [".NET 8", "EF Core", "PostgreSQL", "Firebase Auth", "Cloudflare R2"],
   points: [
-    {
-      title: "Prices that differ by branch",
-      text: "I built toppings, sizes and modifiers such as sugar and extra shot, each priced per branch, and fixed checkout losing the toppings a customer picked.",
-    },
-    {
-      title: "Loyalty and offers that add up",
-      text: "I built the loyalty routes for the till and the offer rules. I also fixed totals that could go negative and full stamp cards that were lost.",
-    },
-    {
-      title: "Tools for head office",
-      text: "Sales analytics by category and channel, a supply catalogue for branches, and a health and safety checklist.",
-    },
+    "Toppings, sizes and modifiers (sugar, extra shot), priced per branch",
+    "Loyalty routes for the till, and the offer rules",
+    "Fixed order totals that could go negative, full stamp cards getting lost, and checkout not saving the toppings a customer picked",
+    "Sales reports by category and channel, a supply catalogue for branches, and a health and safety checklist",
   ],
 };
 
 export const booking = {
-  title: "Booking for swimming and sports classes",
-  text: "Parents buy a package, then book sessions with a coach. I joined in December 2025, when it was a few tables, and wrote most of the booking service.",
+  id: "booking",
+  title: "Swimming and sports class booking",
+  text: "Parents buy a package and book sessions with a coach. I joined in December 2025, when there were only a few tables, and wrote most of the booking service.",
   stack: [".NET 8", "EF Core", "PostgreSQL", "Firebase"],
   points: [
-    {
-      title: "Rules checked on every booking",
-      text: "Overlapping times, sessions left in the package, ladies-only classes, private classes, and how many students each coach can take.",
-    },
-    {
-      title: "Plans that change",
-      text: "I built self-cancellation, package swaps, camp packages, and a wishlist that tells people when a place opens.",
-    },
-    {
-      title: "Running the place",
-      text: "Coach pay, lifeguard attendance, quick pool bookings and notifications for staff and parents.",
-    },
+    "Booking checks for overlapping times, package balance, ladies-only and private classes, and how many students a coach can take",
+    "Self-cancellation, package swaps, camp packages and a wishlist for full sessions",
+    "Coach pay, lifeguard attendance, quick pool bookings, and notifications",
   ],
 };
 
 export const otherProjects = [
   {
-    title: "E-commerce for many merchants",
+    title: "Multi-tenant e-commerce platform",
     kind: "Client project at Introvera",
-    text: "The catalogue module (categories, products, variants and images) and the public product API used by the storefront and marketplace, with unit and integration tests.",
+    text: "I built the catalogue module (categories, products, variants, images) and the public product API for the storefront and marketplace, with unit and integration tests.",
     stack: [".NET 10", "EF Core", "PostgreSQL", "xUnit"],
     links: [],
   },
   {
     title: "Skin image classifier",
-    kind: "Learning project, not a medical tool",
-    text: "Upload a photo and a MobileNetV2 model returns benign or malignant with a confidence score. Flask serves the model and a Next.js app handles sign-in, uploads and history.",
+    kind: "Personal project, not for medical use",
+    text: "You upload an image and a MobileNetV2 model labels it benign or malignant, with a confidence score. The model runs behind a Flask API. The web app is Next.js and has sign-in, uploads and history.",
     stack: ["Python", "TensorFlow", "Flask", "Next.js", "TypeScript"],
     links: [
       { label: "Model code", href: "https://github.com/SonalKethaka/skin-risk-ml" },
@@ -89,20 +80,20 @@ export const experience = [
     place: "Introvera",
     href: "https://www.introvera.com",
     dates: "Nov 2025 to now",
-    text: "A software startup with a team of five. I build backend features for the coffee chain, booking and e-commerce platforms above, through GitHub pull requests.",
+    text: "I work on the backends of the coffee chain, booking and e-commerce projects above. There are five of us, and we work through GitHub pull requests.",
   },
   {
     title: "Software engineering intern",
     place: "IFS",
     href: "https://www.ifs.com",
     dates: "Jul 2025 to Dec 2026",
-    text: "Enterprise Asset Management in IFS Cloud, an ERP product. I investigate and fix software issues and develop new features with PL/SQL, Aurena and IFS Developer Studio.",
+    text: "I work on Enterprise Asset Management in IFS Cloud, an ERP product. That means investigating and fixing issues, and building new features with PL/SQL, Aurena and IFS Developer Studio.",
   },
   {
     title: "BSc Computer Science",
     place: "Informatics Institute of Technology, with the University of Westminster",
     dates: "Sep 2023 to mid 2027",
-    text: "Final year. Current average above 70%, first class level.",
+    text: "Final year. My average is above 70%, which is first class level.",
   },
 ];
 

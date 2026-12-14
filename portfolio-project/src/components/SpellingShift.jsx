@@ -34,10 +34,10 @@ export default function SpellingShift() {
         </span>
       </p>
       <p className="shift-note" role="status">
-        Work is done for today.{" "}
+        Means &quot;work is done for today&quot;.{" "}
         {form === FORMS[0]
-          ? "This is the form detectors are usually trained on."
-          : `Same meaning, but ${kept === 0 ? "none" : `only ${kept}`} of the 3 words look the same to a model.`}
+          ? "Detectors are usually trained on text like this."
+          : `${kept} of the 3 words still match the Sinhala script version.`}
       </p>
       <fieldset>
         <legend>Write it in</legend>

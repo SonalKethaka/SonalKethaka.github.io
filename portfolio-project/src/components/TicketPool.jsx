@@ -97,8 +97,8 @@ export default function TicketPool() {
     setRunning(finished || !running);
   };
 
-  let button = running ? "Pause" : state.turn > 0 ? "Continue" : "Start selling";
-  if (finished) button = "Sell again";
+  let button = running ? "Pause" : state.turn > 0 ? "Continue" : "Start";
+  if (finished) button = "Run again";
 
   return (
     <div className="pool panel" ref={ref}>
@@ -117,8 +117,8 @@ export default function TicketPool() {
         </dl>
         <p className="sum">
           {finished
-            ? `All ${TOTAL} tickets sold, none of them twice.`
-            : `These always add up to ${TOTAL}. Add buyers until they have to wait.`}
+            ? `All ${TOTAL} tickets sold.`
+            : `${TOTAL} tickets in total. Add more buyers and some will have to wait.`}
         </p>
         <button type="button" className="button" onClick={toggle}>{button}</button>
       </div>

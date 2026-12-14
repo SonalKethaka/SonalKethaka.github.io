@@ -1,13 +1,15 @@
 import Image from "next/image";
 import { PiArrowUpRight, PiDownloadSimple } from "react-icons/pi";
+import BookingDesk from "@/components/BookingDesk";
 import CoffeeOrder from "@/components/CoffeeOrder";
 import ContactForm from "@/components/ContactForm";
 import CopyEmail from "@/components/CopyEmail";
+import SpellingShift from "@/components/SpellingShift";
 import ThemeToggle from "@/components/ThemeToggle";
 import TicketPool from "@/components/TicketPool";
 import TimeOverlap from "@/components/TimeOverlap";
 import {
-  asset, coffee, experience, facts, otherProjects, platforms, profile, quotes, skills,
+  asset, booking, coffee, experience, facts, otherProjects, profile, quotes, skills,
 } from "@/data/site";
 
 const ticketCode = `public synchronized boolean removeTicket(
@@ -42,6 +44,27 @@ function External({ href, children }) {
   );
 }
 
+function Case({ project, flipped, children }) {
+  return (
+    <article className={flipped ? "case flipped" : "case"}>
+      <div className="case-text">
+        <h3>{project.title}</h3>
+        <p>{project.text}</p>
+        <dl className="points">
+          {project.points.map((point) => (
+            <div key={point.title}>
+              <dt>{point.title}</dt>
+              <dd>{point.text}</dd>
+            </div>
+          ))}
+        </dl>
+        <Stack items={project.stack} />
+      </div>
+      {children}
+    </article>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -59,7 +82,7 @@ export default function Home() {
       <main id="main">
         <section className="hero" id="about">
           <div className="hero-scene" aria-hidden="true">
-            <Image className="hero-photo" src={asset("/images/hillside.webp")} alt="" width={960} height={1280} priority />
+            <Image className="hero-photo" src={asset("/images/hills.webp")} alt="" width={1200} height={1200} priority />
             <div className="mist" />
           </div>
           <div className="hero-copy wrap">
@@ -81,9 +104,9 @@ export default function Home() {
             <Image
               className="hero-photo person"
               src={asset("/images/sonal.webp")}
-              alt="Sonal standing on a grassy hillside in the mist, wearing sunglasses and a navy T-shirt"
-              width={960}
-              height={1280}
+              alt="Sonal smiling with arms folded above a hillside town, wearing a bucket hat and a blue striped top"
+              width={1200}
+              height={1200}
               priority
             />
           </div>
@@ -107,31 +130,35 @@ export default function Home() {
             </p>
           </div>
 
-          <article className="case">
-            <div className="case-text">
-              <h3>{coffee.title}</h3>
-              <dl className="points">
-                {coffee.points.map((point) => (
-                  <div key={point.title}>
-                    <dt>{point.title}</dt>
-                    <dd>{point.text}</dd>
-                  </div>
-                ))}
-              </dl>
-              <Stack items={coffee.stack} />
-            </div>
-            <CoffeeOrder />
-          </article>
+          <Case project={coffee}><CoffeeOrder /></Case>
+          <Case project={booking} flipped><BookingDesk /></Case>
 
-          <div className="pair">
-            {platforms.map((item) => (
-              <article key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-                <Stack items={item.stack} />
-              </article>
-            ))}
-          </div>
+          <article className="thesis">
+            <div className="thesis-text">
+              <h3>Does a Sinhala moderation model survive real spelling?</h3>
+              <p>
+                My final-year project. People write Sinhala in its own script, in English letters, or in both at once,
+                and there is no fixed way to spell the English version. I am measuring how far an offensive-language
+                detector falls when only the spelling changes, and then trying to fix it.
+              </p>
+            </div>
+            <SpellingShift />
+            <dl className="thesis-plan">
+              <div>
+                <dt>Done</dt>
+                <dd>Literature review, the proposal, and a tested data pipeline with fixed splits over 9,998 posts.</dd>
+              </div>
+              <div>
+                <dt>Next</dt>
+                <dd>A tool that rewrites each test post in other spellings, checked against real ones.</dd>
+              </div>
+              <div>
+                <dt>By April 2027</dt>
+                <dd>Fine-tune XLM-R and mBERT, count how many answers flip, and test a fix.</dd>
+              </div>
+            </dl>
+            <Stack items={["Python", "pandas", "scikit-learn", "pytest"]} />
+          </article>
 
           <article className="tickets">
             <div className="tickets-head">

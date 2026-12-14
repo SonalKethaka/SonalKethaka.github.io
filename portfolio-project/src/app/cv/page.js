@@ -57,8 +57,11 @@ export default function CV() {
           <li>Added dashboard sales analytics and an internal supply catalogue for head office and branches.</li>
         </ul>
       </Entry>
-      <Entry title="Activity and class booking platform" meta=".NET, EF Core, PostgreSQL">
-        <ul><li>Built and fixed package and session booking, including private packages, self-cancellation, wishlist and notifications.</li></ul>
+      <Entry title="Swimming and sports class booking platform" meta=".NET 8, EF Core, PostgreSQL, Firebase">
+        <ul>
+          <li>Wrote most of the session booking service: overlap, package balance, ladies-only, private and coach capacity checks on every booking.</li>
+          <li>Built self-cancellation, package swaps, camp packages, a wishlist, coach pay and notifications.</li>
+        </ul>
       </Entry>
       <Entry title="Multi-tenant e-commerce platform" meta=".NET 10, EF Core, PostgreSQL">
         <ul><li>Built the catalogue module (categories, products, variants, images) and the public storefront and marketplace product API, with unit and integration tests.</li></ul>
@@ -78,8 +81,8 @@ export default function CV() {
       <Entry title="Schoolify, learning platform for grades 1 to 13 (group project)" meta="Next.js, PostgreSQL, Tailwind CSS">
         <ul><li>Built the appointment scheduler, the gradebook and the marketing site.</li></ul>
       </Entry>
-      <Entry title="Final-year project: robustness of Sinhala offensive-language detection" meta="Python">
-        <ul><li>Built a reproducible, tested data pipeline with frozen train, validation and test splits (about 10,000 posts). Model training is the next stage.</li></ul>
+      <Entry title="Final-year project: effect of script and spelling variation on Sinhala offensive-language detection" meta="Python">
+        <ul><li>Measuring how far detectors fall when only the spelling changes. Built a tested, reproducible data pipeline with fixed splits over 9,998 posts. Model training is next.</li></ul>
       </Entry>
 
       <h2>Education</h2>

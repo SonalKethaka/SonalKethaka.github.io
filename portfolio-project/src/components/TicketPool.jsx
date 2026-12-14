@@ -68,11 +68,19 @@ export default function TicketPool() {
   const [running, setRunning] = useState(false);
   const [visible, setVisible] = useState(true);
   const ref = useRef(null);
+  const greeted = useRef(false);
   const finished = state.sold === TOTAL;
 
-  // Pause while scrolled out of view.
+  // Start once when the demo is well in view, and pause while it is out of view.
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(entry.isIntersecting);
+      if (entry.intersectionRatio >= 0.6 && !greeted.current) {
+        greeted.current = true;
+        if (!still) setRunning(true);
+      }
+    }, { threshold: [0, 0.6] });
     observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
@@ -84,6 +92,7 @@ export default function TicketPool() {
   }, [running, visible, finished]);
 
   const toggle = () => {
+    greeted.current = true;
     if (finished) dispatch({ type: "reset" });
     setRunning(finished || !running);
   };

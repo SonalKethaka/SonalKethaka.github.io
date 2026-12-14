@@ -25,46 +25,50 @@ export const facts = [
 
 export const coffee = {
   title: "Ordering and point of sale for a coffee chain",
+  text: "One backend for the tills, the online shop and head office. I have worked on it since March 2026, from the first product and offer tables to loyalty and reports.",
   stack: [".NET 8", "EF Core", "PostgreSQL", "Firebase Auth", "Cloudflare R2"],
   points: [
     {
-      title: "Loyalty at the till",
-      text: "I built the point-of-sale loyalty routes and a read-only admin view of each customer's points, stamps and history.",
-    },
-    {
       title: "Prices that differ by branch",
-      text: "I added modifiers such as temperature, sugar and extra shot, priced per branch, and fixed checkout not saving the toppings a customer picked.",
+      text: "I built toppings, sizes and modifiers such as sugar and extra shot, each priced per branch, and fixed checkout losing the toppings a customer picked.",
     },
     {
-      title: "Totals that add up",
-      text: "I fixed order totals that could go negative and a full stamp card that could get lost before it was used.",
+      title: "Loyalty and offers that add up",
+      text: "I built the loyalty routes for the till and the offer rules. I also fixed totals that could go negative and full stamp cards that were lost.",
     },
     {
-      title: "Numbers for head office",
-      text: "I added sales analytics to the dashboard and an internal supply catalogue for head office and branches.",
+      title: "Tools for head office",
+      text: "Sales analytics by category and channel, a supply catalogue for branches, and a health and safety checklist.",
     },
   ],
 };
 
-export const platforms = [
-  {
-    title: "Activity and class booking",
-    text: "Package and session booking, including private packages, self-cancellation, a wishlist and notifications. I built these features and fixed the bugs that came back from testing.",
-    stack: [".NET", "EF Core", "PostgreSQL"],
-  },
-  {
-    title: "E-commerce for many merchants",
-    text: "The catalogue module (categories, products, variants and images) and the public product API used by the storefront and marketplace, with unit and integration tests.",
-    stack: [".NET 10", "EF Core", "PostgreSQL", "xUnit"],
-  },
-];
+export const booking = {
+  title: "Booking for swimming and sports classes",
+  text: "Parents buy a package, then book sessions with a coach. I joined in December 2025, when it was a few tables, and wrote most of the booking service.",
+  stack: [".NET 8", "EF Core", "PostgreSQL", "Firebase"],
+  points: [
+    {
+      title: "Rules checked on every booking",
+      text: "Overlapping times, sessions left in the package, ladies-only classes, private classes, and how many students each coach can take.",
+    },
+    {
+      title: "Plans that change",
+      text: "I built self-cancellation, package swaps, camp packages, and a wishlist that tells people when a place opens.",
+    },
+    {
+      title: "Running the place",
+      text: "Coach pay, lifeguard attendance, quick pool bookings and notifications for staff and parents.",
+    },
+  ],
+};
 
 export const otherProjects = [
   {
-    title: "Robustness of Sinhala offensive-language detection",
-    kind: "Final-year project, in progress",
-    text: "Does a classifier still work when people spell Sinhala differently or type it in Latin letters? So far: a tested, reproducible data pipeline with frozen splits over about 10,000 posts. Model training comes next.",
-    stack: ["Python"],
+    title: "E-commerce for many merchants",
+    kind: "Client project at Introvera",
+    text: "The catalogue module (categories, products, variants and images) and the public product API used by the storefront and marketplace, with unit and integration tests.",
+    stack: [".NET 10", "EF Core", "PostgreSQL", "xUnit"],
     links: [],
   },
   {

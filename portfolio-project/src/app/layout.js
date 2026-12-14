@@ -19,15 +19,15 @@ export const metadata = {
     description: profile.intro,
     url: `${siteUrl}${basePath}/`,
     type: "website",
-    images: [{ url: ogImage, width: 1200, height: 630, alt: "Sonal Pathinayaka on a misty hillside" }],
+    images: [{ url: ogImage, width: 1200, height: 630, alt: "Sonal Pathinayaka above a hillside town" }],
   },
   twitter: { card: "summary_large_image", images: [ogImage] },
 };
 
 export const viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#c9dcec" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a1b2b" },
+    { media: "(prefers-color-scheme: light)", color: "#bfd1de" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d1824" },
   ],
 };
 
@@ -40,7 +40,7 @@ const person = {
   name: profile.fullName,
   jobTitle: "Software Engineer",
   url: `${siteUrl}${basePath}/`,
-  image: `${siteUrl}${asset("/images/hillside.webp")}`,
+  image: `${siteUrl}${asset("/og.png")}`,
   sameAs: [profile.github, profile.linkedin],
   address: { "@type": "PostalAddress", addressCountry: "LK" },
 };

@@ -37,7 +37,7 @@ export default function CV() {
       <p>
         Final-year Computer Science student with about 18 months as a software engineering intern at IFS, and
         co-founder of Introvera, a software startup. Builds REST APIs in C#/.NET with PostgreSQL, and web apps in React
-        and Next.js. Open to remote work, part-time now and full-time from mid 2027.
+        and Next.js. Open to remote work, full-time or part-time, available now.
       </p>
 
       <h2>Skills</h2>

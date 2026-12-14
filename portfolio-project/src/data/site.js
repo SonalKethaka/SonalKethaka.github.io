@@ -18,7 +18,7 @@ export const profile = {
 
 export const about = [
   "I'm in the final year of a Computer Science degree at IIT, Sri Lanka (affiliated with the University of Westminster), with an average above 70%. I'm also an intern at IFS, and I co-founded Introvera, a software company of five people.",
-  "I'm looking for remote work, part-time now and full-time from mid 2027.",
+  "I'm looking for remote work, full-time or part-time, and I can start now.",
 ];
 
 export const projectIndex = [
